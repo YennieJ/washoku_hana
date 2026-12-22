@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { ONLINE_BOOKING_ENABLED } from '@/constants/site-mode';
 import { Resend } from 'resend';
 import { ADMIN_EMAIL } from '@/constants/email';
 import { getPricePerPerson } from '@/utils/price-calculator';
@@ -7,6 +8,12 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: NextRequest) {
   try {
+    if (!ONLINE_BOOKING_ENABLED) {
+      return NextResponse.json(
+        { error: 'Online reservations are currently unavailable. Please contact us by email.' },
+        { status: 503 }
+      );
+    }
     const body = await request.json();
     const { formData, selectedDate, selectedDayName } = body;
 

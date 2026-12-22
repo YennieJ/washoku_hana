@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 import { Resend } from 'resend';
 import { ADMIN_EMAIL } from '@/constants/email';
 
@@ -6,6 +7,9 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: NextRequest) {
   try {
+    const denied = await requireAdmin();
+    if (denied) return denied;
+
     const body = await request.json();
     const { bookingId, subject, htmlContent, to } = body;
 

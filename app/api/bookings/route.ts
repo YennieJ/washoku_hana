@@ -1,9 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { ONLINE_BOOKING_ENABLED } from '@/constants/site-mode';
 import { createSupabaseAdminClient } from '@/lib/supabase';
 
 // 일반 서비스용: 고객이 새 예약을 생성할 때 사용
 export async function POST(request: NextRequest) {
   try {
+    if (!ONLINE_BOOKING_ENABLED) {
+      return NextResponse.json(
+        { error: 'Online reservations are currently unavailable. Please contact us by email.' },
+        { status: 503 }
+      );
+    }
     // RLS를 우회하기 위해 Admin Client 사용
     const supabase = createSupabaseAdminClient();
 

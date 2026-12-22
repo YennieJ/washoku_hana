@@ -2,12 +2,15 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import RenewalBanner from '@/components/renewal-banner';
+import { SHOW_RENEWAL_BANNER } from '@/constants/site-mode';
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm">
+      {SHOW_RENEWAL_BANNER && <RenewalBanner />}
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
           <Link

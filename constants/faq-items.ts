@@ -1,6 +1,10 @@
-interface FAQItem {
+export interface FAQItem {
   question: string;
   answer: string;
+  /** 가격 숨김(SHOW_PRICES=false)일 때 대신 보여줄 답변 */
+  answerWithoutPrice?: string;
+  /** 인원 숨김(SHOW_GUEST_LIMITS=false)일 때 대신 보여줄 답변 */
+  answerWithoutGuestLimits?: string;
 }
 
 export const faqItems: FAQItem[] = [
@@ -8,6 +12,8 @@ export const faqItems: FAQItem[] = [
     question: 'How far do you travel for events?',
     answer:
       'We serve the GTA area, and a travel fee applies depending on distance (approximately $50–$250).',
+    answerWithoutPrice:
+      'We serve the GTA area, and a travel fee applies depending on distance. Please contact us by email for details.',
   },
   {
     question: 'Is a kitchen required?',
@@ -18,6 +24,8 @@ export const faqItems: FAQItem[] = [
     question: 'Do you offer vegetarian options?',
     answer:
       "We don't offer a full vegetarian course, but we can provide a Vegetable Sushi Maki Platter ($40) as an alternative.",
+    answerWithoutPrice:
+      "We don't offer a full vegetarian course, but we can provide a Vegetable Sushi Maki Platter as an alternative.",
   },
   {
     question: "What if someone can't eat raw fish?",
@@ -37,11 +45,14 @@ export const faqItems: FAQItem[] = [
     question: "Do you have a kids' menu?",
     answer:
       "Yes! Includes miso soup, kids' sushi platter, and dessert for $50.",
+    answerWithoutPrice: "Yes! Includes miso soup, kids' sushi platter, and dessert.",
   },
   {
     question: 'What are the minimum and maximum group sizes?',
     answer:
       'Sushi Omakase: 6–20 guests. Catering: 15–50 guests. Kaiseki Course: 4–8 guests.',
+    answerWithoutGuestLimits:
+      'Group sizes vary by course. Please contact us by email and we will be happy to help.',
   },
   {
     question: 'Can I book both Omakase and Kaiseki courses together?',

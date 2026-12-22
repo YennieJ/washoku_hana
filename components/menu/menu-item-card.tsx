@@ -1,6 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { getPriceTierNotice } from '@/utils/price-calculator';
+import { ADMIN_EMAIL } from '@/constants/email';
+import EmailLink from '@/components/email-link';
+import {
+  ONLINE_BOOKING_ENABLED,
+  SHOW_GUEST_LIMITS,
+  SHOW_PRICES,
+} from '@/constants/site-mode';
 
 interface MenuItemCardProps {
   image: string;
@@ -10,8 +17,8 @@ interface MenuItemCardProps {
   description: string;
   price: string;
   imageFit?: 'cover' | 'contain';
-  minGuests: number;
-  maxGuests: number;
+  minGuests?: number;
+  maxGuests?: number;
   inquiryRequired?: number;
 }
 
@@ -57,30 +64,54 @@ export default function MenuItemCard({
             </p>
           </div>
           <div className="mt-3 space-y-3">
-            <div className="flex items-center gap-4 flex-wrap sm:justify-between">
-              <div className="text-sm text-gray-400">
-                <span className="whitespace-nowrap">
-                  {minGuests}-{maxGuests} guests
-                </span>
-                {priceTierNotice && (
-                  <span className="text-xs ml-1 block sm:inline">
-                    ({priceTierNotice})
-                  </span>
-                )}
-                {inquiryRequired && (
-                  <span className="text-xs ml-1">(Larger groups welcome - inquire)</span>
-                )}
-              </div>
-              <div className="text-xl lg:text-2xl font-light text-gray-400 whitespace-nowrap">
-                {price}
-              </div>
-            </div>
-            <Link
-              href={`/reservation?menu=${encodeURIComponent(title)}`}
-              className="block w-full py-3 bg-primary text-white hover:bg-primary/90 transition-colors font-light text-center tracking-wide"
+            <div
+              className={`flex items-center gap-4 flex-wrap ${
+                SHOW_GUEST_LIMITS ? 'sm:justify-between' : 'justify-end'
+              }`}
             >
-              Make a Reservation
-            </Link>
+              {SHOW_GUEST_LIMITS && (
+                <div className="text-sm text-gray-400">
+                  <span className="whitespace-nowrap">
+                    {minGuests}-{maxGuests} guests
+                  </span>
+                  {SHOW_PRICES && priceTierNotice && (
+                    <span className="text-xs ml-1 block sm:inline">
+                      ({priceTierNotice})
+                    </span>
+                  )}
+                  {inquiryRequired && (
+                    <span className="text-xs ml-1">
+                      (Larger groups welcome - inquire)
+                    </span>
+                  )}
+                </div>
+              )}
+              {SHOW_PRICES ? (
+                <div className="text-xl lg:text-2xl font-light text-gray-400 whitespace-nowrap">
+                  {price}
+                </div>
+              ) : (
+                <div className="text-sm italic font-light text-gray-400 whitespace-nowrap">
+                  Pricing upon inquiry
+                </div>
+              )}
+            </div>
+            {ONLINE_BOOKING_ENABLED ? (
+              <Link
+                href={`/reservation?menu=${encodeURIComponent(title)}`}
+                className="block w-full py-3 bg-primary text-white hover:bg-primary/90 transition-colors font-light text-center tracking-wide"
+              >
+                Make a Reservation
+              </Link>
+            ) : (
+              <EmailLink
+                subject={`Reservation Inquiry - ${title}`}
+                className="block w-full py-3 bg-primary text-white hover:bg-primary/90 transition-colors font-light text-center tracking-wide"
+                copiedLabel={`Copied ✓ ${ADMIN_EMAIL}`}
+              >
+                Inquire by Email
+              </EmailLink>
+            )}
           </div>
         </div>
       </div>

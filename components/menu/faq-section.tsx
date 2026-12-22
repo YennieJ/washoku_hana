@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { faqItems } from '@/constants/faq-items';
+import type { FAQItem } from '@/constants/faq-items';
 
-export default function FAQSection() {
+export default function FAQSection({ faqItems }: { faqItems: FAQItem[] }) {
   const [openIndices, setOpenIndices] = useState<Set<number>>(new Set());
   const [searchTerm, setSearchTerm] = useState('');
 

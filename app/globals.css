@@ -164,3 +164,61 @@ body {
     width: calc(50% - 144px - 24px);
   }
 }
+
+/* 재구성 안내 배너: 새틴 광택 + 은은한 빛줄기 */
+.banner-gloss {
+  position: relative;
+  overflow: hidden;
+  /* 거의 단색에 가까운 가로 결: 가운데만 아주 살짝 밝게 */
+  background: linear-gradient(
+    90deg,
+    #d9773e 0%,
+    #e58246 30%,
+    #ea8c52 50%,
+    #e58246 70%,
+    #d9773e 100%
+  );
+  /* 위쪽 가는 밝은 선 = 금속 마감 */
+  box-shadow: inset 0 1px 0 rgba(255, 236, 220, 0.35);
+}
+
+.banner-gloss > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 좁고 흐린 빛줄기가 9초마다 한 번 천천히 스침 */
+.banner-gloss::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 12%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 240, 225, 0) 0%,
+    rgba(255, 240, 225, 0.28) 50%,
+    rgba(255, 240, 225, 0) 100%
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  animation: bannerShine 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes bannerShine {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  30%,
+  100% {
+    transform: translateX(950%) skewX(-20deg);
+  }
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 빛줄기를 보여주지 않음 */
+@media (prefers-reduced-motion: reduce) {
+  .banner-gloss::after {
+    display: none;
+  }
+}

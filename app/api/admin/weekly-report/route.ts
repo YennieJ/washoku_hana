@@ -1,12 +1,16 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { requireCron } from '@/lib/auth';
 import { Resend } from 'resend';
 import { createSupabaseAdminClient } from '@/lib/supabase';
 import { ADMIN_EMAIL } from '@/constants/email';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    const denied = requireCron(request);
+    if (denied) return denied;
+
     const supabase = createSupabaseAdminClient();
 
     const now = new Date();

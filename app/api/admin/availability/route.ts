@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 import {
   createSupabaseServerClient,
   createSupabaseAdminClient,
@@ -52,6 +53,9 @@ export async function GET(request: NextRequest) {
  */
 export async function PATCH(request: NextRequest) {
   try {
+    const denied = await requireAdmin();
+    if (denied) return denied;
+
     const supabase = createSupabaseAdminClient();
 
     const body = await request.json();
@@ -135,6 +139,9 @@ export async function PATCH(request: NextRequest) {
  */
 export async function DELETE(request: NextRequest) {
   try {
+    const denied = await requireAdmin();
+    if (denied) return denied;
+
     const supabase = createSupabaseAdminClient();
 
     const body = await request.json();

@@ -3,9 +3,16 @@
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Navigation from '@/components/navigation';
-import BookingCalendar from '@/components/reservation/booking-calendar';
-import BookingForm from '@/components/reservation/booking-form';
+import dynamic from 'next/dynamic';
 import Footer from '@/components/footer';
+import ReservationByEmail from '@/components/reservation/reservation-by-email';
+import { ONLINE_BOOKING_ENABLED } from '@/constants/site-mode';
+
+// 온라인 예약을 막아 둔 동안 예약 폼 코드(가격 데이터 포함)를 받지 않도록 필요할 때만 불러온다
+const BookingCalendar = dynamic(
+  () => import('@/components/reservation/booking-calendar')
+);
+const BookingForm = dynamic(() => import('@/components/reservation/booking-form'));
 
 // useSearchParams를 사용하는 부분을 별도 컴포넌트로 분리
 function ReservationContent() {
@@ -186,6 +193,10 @@ function ReservationContent() {
 }
 
 export default function ReservationPage() {
+  if (!ONLINE_BOOKING_ENABLED) {
+    return <ReservationByEmail />;
+  }
+
   return (
     <Suspense
       fallback={
